@@ -1,0 +1,386 @@
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    background-color: #eeeeee;
+    color: black;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.controls {
+    background-color: #fafaf5;
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-height: 85px;
+}
+
+select, input, button {
+    font-size: 16px;
+    font-weight: normal;
+    border-radius: 6px;
+    padding: 10px;
+    height: 40px;
+}
+
+select, input {
+    background-color: white;
+    color: black;
+    border: 1px solid #555555;
+}
+
+input {
+    width: 75px;
+}
+
+button {
+    background-color: #f5f5f5;
+    color: black;
+    border: 1px solid #999999;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+button:hover {
+    background-color: #dddddd;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#start {
+    background-color: #cc2929;
+    color: white;
+    border: 1px solid #b52222;
+    font-weight: bold;
+}
+
+#start:hover {
+    background-color: #b52222;
+}
+
+.starting-lights {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 5px auto;
+}
+
+.light {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #ed9999;
+}
+
+#light1 {
+    background-color: #af1515;
+}
+
+#light2 {
+    background-color: #dc3030;
+}
+
+#light3 {
+    background-color: #df6060;
+}
+
+#light4 {
+    background-color: #e77c7c;
+}
+
+#light5 {
+    background-color: #ed9999;
+}
+
+.light.on {
+    background-color: #ff0000 !important;
+    box-shadow: 0 0 12px red;
+}
+
+.light.off {
+    background-color: #cccccc !important;
+}
+
+#raceStatus {
+    background-color: #dddddd;
+    color: black;
+    padding: 6px;
+    text-align: center;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    margin: 0;
+    font-size: 17px;
+}
+
+.race-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+    flex: 1.15;
+}
+
+.panel {
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 9px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.panel h2 {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.circuit-panel {
+    background-color: #fafaf5;
+    display: flex;
+    flex-direction: column;
+}
+
+.circuit {
+    display: block;
+    width: 100%;
+    height: 29vh;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+th {
+    color: black;
+    text-align: left;
+    font-size: 15px;
+    font-weight: normal;
+    padding: 6px 8px;
+}
+
+td {
+    background-color: white;
+    padding: 8px;
+    font-size: 17px;
+}
+
+tbody tr:first-child td {
+    background-color: #e5e5e5;
+}
+
+.race-control {
+    background-color: #e5e5e5;
+    border-radius: 5px;
+    padding: 9px;
+    margin-top: 10px;
+}
+
+.race-control p {
+    color: black;
+    font-size: 15px;
+    margin: 0;
+}
+
+.race-control h2,
+.race-control h3 {
+    color: black;
+    font-size: 20px;
+    margin: 3px 0 0;
+}
+
+#winner::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #cc0000;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+}
+
+.blue-team h2 {
+    color: #1670cc;
+}
+
+.red-team h2 {
+    color: #b51919;
+}
+
+.arena .panel > p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.progress-track {
+    background-color: #dddddd;
+    height: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 6px;
+}
+
+.blue-team .progress-fill {
+    background-color: #0069e8;
+}
+
+.red-team .progress-fill {
+    background-color: #d00000;
+}
+
+.tile-area {
+    background-color: #e7e7e7;
+    padding: 12px;
+    min-height: 75px;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 6px;
+}
+
+.tile {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.stats div {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    padding: 2px;
+}
+
+.stats p {
+    color: black;
+    font-size: 15px;
+    margin: 0;
+}
+
+.stats h3 {
+    font-size: 20px;
+    margin: 4px 0 0;
+}
+
+.winning-team {
+    border-color: #d4af37;
+    background-color: #fffdf2;
+}
+
+@media (min-width: 1000px) and (min-height: 700px) {
+
+    body {
+        height: 100vh;
+    }
+
+}
+
+@media (max-height: 800px) {
+
+    body {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .controls {
+        min-height: 65px;
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 10px;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+        margin-bottom: 6px;
+    }
+
+    .circuit {
+        height: 26vh;
+    }
+
+    .tile {
+        width: 36px;
+        height: 36px;
+    }
+
+    .tile-area {
+        min-height: 65px;
+        padding: 8px;
+    }
+
+    .race-control {
+        padding: 7px;
+        margin-top: 7px;
+    }
+
+    .starting-lights {
+        margin: 3px auto;
+    }
+
+    .stats {
+        margin-top: 8px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .race-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .arena {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        height: auto;
+    }
+
+}

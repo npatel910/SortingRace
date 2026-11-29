@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Grand Prix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="controls">
+
+        <select id="algorithm1" aria-label="Team 1 Algorithm">
+            <option>Bubble Sort</option>
+            <option>Selection Sort</option>
+            <option>Insertion Sort</option>
+        </select>
+
+        <select id="algorithm2" aria-label="Team 2 Algorithm">
+            <option>Selection Sort</option>
+            <option>Bubble Sort</option>
+            <option>Insertion Sort</option>
+        </select>
+
+        <input type="number" id="size" min="5" max="20" value="10"
+            aria-label="Tile Count">
+
+        <select id="speed" aria-label="Race Speed">
+            <option value="500">Slow</option>
+            <option value="200" selected>Normal</option>
+            <option value="80">Fast</option>
+            <option value="30">Very Fast</option>
+        </select>
+
+        <button id="generate" onclick="generateTiles()">Generate</button>
+
+        <button id="start" onclick="startRace()">Start Grand Prix</button>
+
+    </div>
+
+    <div class="starting-lights">
+        <div class="light" id="light1"></div>
+        <div class="light" id="light2"></div>
+        <div class="light" id="light3"></div>
+        <div class="light" id="light4"></div>
+        <div class="light" id="light5"></div>
+    </div>
+
+    <h3 id="raceStatus">Waiting for Race</h3>
+
+    <div class="race-layout">
+
+        <div class="panel circuit-panel">
+
+            <h2>Grand Prix Circuit</h2>
+
+            <svg viewBox="0 0 700 340" class="circuit">
+
+                <path id="raceTrack"
+                    d="M150 285
+                       H550
+                       Q640 285 640 220
+                       Q640 155 560 155
+                       H460
+                       Q410 155 430 110
+                       Q450 50 370 50
+                       H140
+                       Q60 50 60 130
+                       V205
+                       Q60 285 150 285 Z"
+                    fill="none"
+                    stroke="#444444"
+                    stroke-width="55">
+                </path>
+
+                <path
+                    d="M150 285
+                       H550
+                       Q640 285 640 220
+                       Q640 155 560 155
+                       H460
+                       Q410 155 430 110
+                       Q450 50 370 50
+                       H140
+                       Q60 50 60 130
+                       V205
+                       Q60 285 150 285 Z"
+                    fill="none"
+                    stroke="#fafaf5"
+                    stroke-width="45">
+                </path>
+
+                <path
+                    d="M150 285
+                       H550
+                       Q640 285 640 220
+                       Q640 155 560 155
+                       H460
+                       Q410 155 430 110
+                       Q450 50 370 50
+                       H140
+                       Q60 50 60 130
+                       V205
+                       Q60 285 150 285 Z"
+                    fill="none"
+                    stroke="#444444"
+                    stroke-width="3"
+                    stroke-dasharray="8 10"
+                    stroke-linecap="round">
+                </path>
+
+                <defs>
+                    <pattern id="flag" width="16" height="16"
+                        patternUnits="userSpaceOnUse">
+
+                        <rect width="16" height="16" fill="white"/>
+                        <rect width="8" height="8" fill="black"/>
+                        <rect x="8" y="8" width="8" height="8" fill="black"/>
+
+                    </pattern>
+                </defs>
+
+                <rect x="142" y="262" width="16" height="46"
+                    fill="url(#flag)"/>
+
+                <g id="car1">
+    <rect x="-10" y="-6" width="20" height="12"
+        rx="2" fill="#3189ff"/>
+</g>
+
+<g id="car2">
+    <rect x="-10" y="-6" width="20" height="12"
+        rx="2" fill="#e10600"/>
+</g>
+
+            </svg>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Leaderboard</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>POS</th>
+                        <th>Algorithm</th>
+                        <th>Correct</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td id="leader1"></td>
+                        <td id="percent1"></td>
+                        <td id="leaderTime1"></td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td id="leader2"></td>
+                        <td id="percent2"></td>
+                        <td id="leaderTime2"></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="race-control">
+                <h3 id="winner">Ready for Race</h3>
+            </div>
+
+            <div class="race-control">
+                <p>Session Time</p>
+                <h2 id="raceClock">0.0s</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="arena">
+
+        <div class="panel blue-team" id="team1">
+
+            <h2 id="name1">Bubble Sort</h2>
+
+            <p>Correct Positions: <span id="progressText1">0%</span></p>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress1"></div>
+            </div>
+
+            <div class="tile-area" id="tiles1"></div>
+
+            <div class="stats">
+
+                <div>
+                    <p>Comparisons</p>
+                    <h3 id="comparisons1">0</h3>
+                </div>
+
+                <div>
+                    <p>Writes</p>
+                    <h3 id="writes1">0</h3>
+                </div>
+
+                <div>
+                    <p>Time</p>
+                    <h3 id="time1">0.0s</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="panel red-team" id="team2">
+
+            <h2 id="name2">Selection Sort</h2>
+
+            <p>Correct Positions: <span id="progressText2">0%</span></p>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress2"></div>
+            </div>
+
+            <div class="tile-area" id="tiles2"></div>
+
+            <div class="stats">
+
+                <div>
+                    <p>Comparisons</p>
+                    <h3 id="comparisons2">0</h3>
+                </div>
+
+                <div>
+                    <p>Writes</p>
+                    <h3 id="writes2">0</h3>
+                </div>
+
+                <div>
+                    <p>Time</p>
+                    <h3 id="time2">0.0s</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
